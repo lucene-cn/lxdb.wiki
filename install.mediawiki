@@ -1,0 +1,34 @@
+主要配置以下配置文件：
+
+> slaves <br>
+> hbase-site.xml<br>
+> spark-defaults.conf<br>
+> hydrogen-env.sh<br>
+
+
+hbase-site.xml
+<pre>
+
+<configuration>
+<property>
+    <name>hbase.rootdir</name>
+    <value>hdfs://hydrogen:9000/Hydrogen-hbase</value>
+</property>
+<property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>hydrogen</value>
+</property>
+<property>
+    <name>hbase.zoopkeeper.property.dataDir</name>
+    <value>/opt/hbase/zookeeper-3.4.14/dataDir</value>
+</property>
+<property>
+    <name>hbase.cluster.distributed</name>
+    <value>true</value>
+</property>
+<property>
+    <name>hbase.hregion.impl</name>
+    <value>org.apache.hadoop.hbase.regionserver.HydrogenRegion</value>
+</property>
+</configuration>
+</pre>
