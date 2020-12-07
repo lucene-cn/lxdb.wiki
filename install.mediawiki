@@ -49,5 +49,34 @@ hbase-site.xml
 
 spark-defaults.conf
 <pre>
+
 spark.serializer org.apache.spark.serializer.KryoSerializer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
