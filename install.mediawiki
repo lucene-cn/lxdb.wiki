@@ -50,7 +50,8 @@ hbase-site.xml
 spark-defaults.conf
 <pre>
 
-spark.serializer org.apache.spark.serializer.KryoSerializer
+spark.serializer                    org.apache.spark.serializer.KryoSerializer
+spark.kryoserializer.buffer          1024k
 
 
 
