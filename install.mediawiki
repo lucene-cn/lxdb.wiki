@@ -49,7 +49,6 @@ hbase-site.xml
 spark-defaults.conf
 <pre>
 spark.serializer                    org.apache.spark.serializer.KryoSerializer
-<pre>
 spark.kryoserializer.buffer          1024k
 # 监测垃圾回收
 #spark.executor.extraJavaOptions         -XX:+UseG1GC -XX:G1HeapRegionSize=32m  
@@ -66,6 +65,12 @@ spark.memory.fraction                   0.9
 #hydrogen.kafka.scheduleDelay            30000  
 hydrogen.schedule.refresh.poolSize      10  
 hydrogen.schedule.refresh.scheduleDelay 40  
+
+ hydrogen-env.sh
+<pre>
+export JAVA_HOME=/opt/jdk/jdk1.8.0_251
+export HADOOP_HOME=/opt/hadoop-2.8.5/
+export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
 
 
 
