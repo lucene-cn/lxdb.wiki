@@ -50,8 +50,23 @@ hbase-site.xml
 spark-defaults.conf
 <pre>
 
-spark.serializer                    org.apache.spark.serializer.KryoSerializer
-spark.kryoserializer.buffer          1024k
+spark.serializer                    org.apache.spark.serializer.KryoSerializer  
+spark.kryoserializer.buffer          1024k  
+# 监测垃圾回收
+#spark.executor.extraJavaOptions         -XX:+UseG1GC -XX:G1HeapRegionSize=32m  
+#hydrogen.kafka.bootstrap.servers        node2:9092  
+
+hydrogen.hdfs.data.basedir              /Hydrogen  
+hydrogen.local.testing                  false  
+hydrogen.local.test                     false  
+fs.defaultFS                            hdfs://node2:9000  
+hive.server2.authentication             NOSASL  
+spark.memory.fraction                   0.9  
+#hydrogen.kafka.bufferThreshold          500  
+##hydrogen.kafka.topics                   default_hydrogen  
+#hydrogen.kafka.scheduleDelay            30000  
+hydrogen.schedule.refresh.poolSize      10  
+hydrogen.schedule.refresh.scheduleDelay 40  
 
 
 
