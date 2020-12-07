@@ -50,8 +50,8 @@ hbase-site.xml
 spark-defaults.conf
 <pre>
 
-spark.serializer                    org.apache.spark.serializer.KryoSerializer  
-spark.kryoserializer.buffer          1024k  
+spark.serializer                    org.apache.spark.serializer.KryoSerializer
+spark.kryoserializer.buffer          1024k
 # 监测垃圾回收
 #spark.executor.extraJavaOptions         -XX:+UseG1GC -XX:G1HeapRegionSize=32m  
 #hydrogen.kafka.bootstrap.servers        node2:9092  
