@@ -45,12 +45,11 @@ hbase-site.xml
     <value>org.apache.hadoop.hbase.coprocessor.HydrogenRegionComprocessor</value>
 </property>
 </configuration>
-</property
 
 spark-defaults.conf
 <pre>
-
 spark.serializer                    org.apache.spark.serializer.KryoSerializer
+<pre>
 spark.kryoserializer.buffer          1024k
 # 监测垃圾回收
 #spark.executor.extraJavaOptions         -XX:+UseG1GC -XX:G1HeapRegionSize=32m  
