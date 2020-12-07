@@ -2,7 +2,7 @@
 
 #搭建HydrogenSQL
 ## 需要的配置文件
-> slaves <br>
+> slaves<br>
 > hbase-site.xml<br>
 > spark-defaults.conf<br>
 > hydrogen-env.sh<br>
@@ -46,3 +46,37 @@ hbase-site.xml
 </property>
 </configuration>
 </property
+
+spark-defaults.conf
+<pre>
+
+spark.serializer                        org.apache.spark.serializer.KryoSerializer
+spark.executor.memory                   10g
+spark.executor.instances                3
+spark.executor.cores                    2
+# --master                              yarn
+# --deploy-mode                         cluster
+# --executor-memory                     10G
+# --num-executors                        3
+# --executor-cores                       2 
+
+# 是否开启优化
+spark.sql.constraintPropagation.enabled  false 
+spark.kryoserializer.buffer             1024k
+
+# 监测垃圾回收
+#spark.executor.extraJavaOptions         -XX:+UseG1GC -XX:G1HeapRegionSize=32m
+#hydrogen.kafka.bootstrap.servers        node2:9092
+
+hydrogen.hdfs.data.basedir              /Hydrogen
+hydrogen.local.testing                  false
+hydrogen.local.test                     false
+
+fs.defaultFS                            hdfs://node2:9000
+hive.server2.authentication             NOSASL
+spark.memory.fraction                   0.9
+#hydrogen.kafka.bufferThreshold          500
+##hydrogen.kafka.topics                   default_hydrogen
+#hydrogen.kafka.scheduleDelay            30000
+hydrogen.schedule.refresh.poolSize      10
+hydrogen.schedule.refresh.scheduleDelay 40
