@@ -1,11 +1,12 @@
 # 搭建好Zookeeper、HDFS、Yarn
 
 #搭建HydrogenSQL
- 需要的配置文件:<br>
+需要的配置文件:<br>
 > hbase-site.xml<br>
 > spark-defaults.conf<br>
 > hydrogen-env.sh<br>
 >hbase-env.sh<br>
+>regionservers><br>
 
 hbase-site.xml
 <pre>
