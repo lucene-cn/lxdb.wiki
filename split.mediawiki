@@ -1,0 +1,25 @@
+索引分裂与合并
+
+1.索引分裂
+
+[语法]: <br>
+SPLIT TABLE tableIdentifier rowKey=valueExpression<br>
+
+[测试用例]:<br>
+split table user hksgksdfbhkg28945346 <br>
+
+[解释说明]: <br>
+rowKey: rowKey指的是Region的分裂点，举例，Region的区间是[a,d), 分裂点RowKey是c，执行split命令后，会变成两个Region[a,c)、[c,d) <br>
+
+2. 索引合并 
+
+[语法]: <br>
+MERGE REGION firstRegion=STRING secondRegion=STRING isForce=valueExpression
+
+[测试用例]:<br>
+merge region "kskfdksg34345664536" "sgtw5365346345" true <br>
+
+[解释说明]: <br>
+firstRegion: region的编码名称
+secondRegion：region的编码名称
+isForce：默认 merge region命令只能合并相邻的两个Region，非相邻的Region无法执行合并操作。如果isForce是true，可以强制让两个不相邻的Region进行合并，但是该参数风险较大，一般并不建议生产上使用。
