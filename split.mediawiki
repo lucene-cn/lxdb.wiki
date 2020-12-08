@@ -11,7 +11,7 @@ split table user hksgksdfbhkg28945346 <br>
 [解释说明]: <br>
 rowKey: rowKey指的是Region的分裂点，举例，Region的区间是[a,d), 分裂点RowKey是c，执行split命令后，会变成两个Region[a,c)、[c,d) <br>
 
-2. 索引合并 
+2.索引合并 <br>
 
 [语法]: <br>
 MERGE REGION firstRegion=STRING secondRegion=STRING isForce=valueExpression
