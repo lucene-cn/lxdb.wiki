@@ -2,11 +2,9 @@
 
 #搭建HydrogenSQL
 ## 需要的配置文件
-> slaves<br>
 > hbase-site.xml<br>
 > spark-defaults.conf<br>
 > hydrogen-env.sh<br>
-
 
 hbase-site.xml
 <pre>
@@ -47,31 +45,35 @@ hbase-site.xml
 </configuration>
 
 spark-defaults.conf
-<pre>
-spark.serializer                    org.apache.spark.serializer.KryoSerializer
-spark.kryoserializer.buffer          1024k
-# 监测垃圾回收
-#spark.executor.extraJavaOptions         -XX:+UseG1GC -XX:G1HeapRegionSize=32m  
-#hydrogen.kafka.bootstrap.servers        node2:9092  
 
-hydrogen.hdfs.data.basedir              /Hydrogen  
-hydrogen.local.testing                  false  
-hydrogen.local.test                     false  
-fs.defaultFS                            hdfs://node2:9000  
-hive.server2.authentication             NOSASL  
-spark.memory.fraction                   0.9  
-#hydrogen.kafka.bufferThreshold          500  
-##hydrogen.kafka.topics                   default_hydrogen  
-#hydrogen.kafka.scheduleDelay            30000  
-hydrogen.schedule.refresh.poolSize      10  
-hydrogen.schedule.refresh.scheduleDelay 40  
+spark.serializer                      org.apache.spark.serializer.KryoSerializer<br>
+spark.kryoserializer.buffer           1024k<br>
+# 监测垃圾回收<br>
+#spark.executor.extraJavaOptions      -XX:+UseG1GC -XX:G1HeapRegionSize=32m<br>  
+#hydrogen.kafka.bootstrap.servers     node2:9092<br>  
+hydrogen.hdfs.data.basedir            /Hydrogen<br>
+#本地调试<br>  
+hydrogen.local.testing                false<br>  
+hydrogen.local.test                   false<br>  
+fs.defaultFS                          hdfs://node2:9000<br>  
+hive.server2.authentication           NOSASL<br>  
+spark.memory.fraction                 0.9<br>  
+#hydrogen.kafka.bufferThreshold       500<br>
+##hydrogen.kafka.topics               default_hydrogen<br>  
+#hydrogen.kafka.scheduleDelay         30000<br>  
+hydrogen.schedule.refresh.poolSize    10<br>  
+hydrogen.schedule.refresh.scheduleDelay 40<br>  
 
- hydrogen-env.sh
-<pre>
-export JAVA_HOME=/opt/jdk/jdk1.8.0_251
-export HADOOP_HOME=/opt/hadoop-2.8.5/
-export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
+hydrogen-env.sh
 
+export JAVA_HOME=/opt/jdk/jdk1.8.0_251<br>
+export HADOOP_HOME=/opt/hadoop-2.8.5/<br>
+export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop<br>
+export SPARK_PID_DIR=${SPARK_HOME}/pids<br>
+export SPARK_DRIVER_MEMORY=8G<br>      
+export SPARK_EXECUTOR_COUNT=3<br>
+export SPARK_EXECUTOR_CORES=2<br>
+export SAPRK_EXECUTOR_MEMORY=5G<br>
 
 
 
