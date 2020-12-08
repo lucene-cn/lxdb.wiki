@@ -5,6 +5,7 @@
 > hbase-site.xml<br>
 > spark-defaults.conf<br>
 > hydrogen-env.sh<br>
+>hbase-env.sh<br>
 
 hbase-site.xml
 <pre>
@@ -75,6 +76,17 @@ export SPARK_EXECUTOR_COUNT=3<br>
 export SPARK_EXECUTOR_CORES=2<br>
 export SAPRK_EXECUTOR_MEMORY=5G<br>
 
+#3. 启动脚本
+切换到HydrogenSQL sbin目录下: <br>
+启动集群所有进程： start-all.sh<br>
+启动Executor、Driver、RegionServer进程：start-thriftserver.sh<br>
+启动HMaster进程：start-master.sh<br>
+
+集群启动成功后，jps可以看到以下HydrogenSQL进程：<br>
+HydrogenMaster: HMaster进程
+HydrogenExecutor: HRegionServer、Executor进程合二为一，个数为Hydrogen-env.sh脚本里面配置的Executor个数
+HydrogenThriftServer：Driver进程
+HydrogenExecutorLauncher: Driver在本机的进程(包装ApplicationMaster)
 
 
 
