@@ -12,6 +12,9 @@
 
 [安装部署](./install)
 
+[版本变化changelog](./changelog)
+
+
 [原内网wiki地址](http://wiki.lucene.xin:1205/)
 
 [索引分裂与合并](./split)
