@@ -1,10 +1,10 @@
 索引分裂与合并
-在分裂与合并前，需要将表disabled
-alter table student disabled;
+
+注意在分裂与合并前，需要将表disabled <br>
+alter table student disabled;<br>
 
 
-
-1.索引分裂
+1.索引分裂 
 
 [语法]: <br>
 SPLIT TABLE tableIdentifier rowKey=valueExpression<br>
