@@ -1,4 +1,8 @@
 索引分裂与合并
+在分裂与合并前，需要将表disabled
+alter table student disabled;
+
+
 
 1.索引分裂
 
