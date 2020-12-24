@@ -672,8 +672,35 @@ public static void printGroup(Group group, GroupType schema) {
                 System.out.println(columnType.getRepetition() + "   " + columnType.getName() + ":");
                 //基本类型
                 if(columnType.isPrimitive()){
-                    for(int valueIndex=0;valueIndex<ColumnCount;valueIndex++){
-                        System.out.println(group.getValueToString(columnIndex, valueIndex));
+                    for (int valueIndex = 0; valueIndex < ColumnCount; valueIndex++) {
+
+                        PrimitiveTypeName columnCType = columnType.asPrimitiveType().getPrimitiveTypeName();
+                        if (columnCType.javaType.equals(PrimitiveTypeName.BINARY.javaType)) {
+                            System.out.println(group.getString(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.INT64.javaType)) {
+                            System.out.println(group.getLong(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.INT32.javaType)) {
+                            System.out.println(group.getInteger(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.FIXED_LEN_BYTE_ARRAY.javaType)) {
+                            //待测
+                            System.out.println(group.getDouble(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.DOUBLE.javaType)) {
+                            System.out.println(group.getDouble(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.INT96.javaType)) {
+                            System.out.println(group.getInt96(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.BOOLEAN.javaType)) {
+                            System.out.println(group.getBoolean(columnType.getName(), valueIndex));
+
+                        } else if (columnCType.javaType.equals(PrimitiveTypeName.FLOAT.javaType)) {
+                            System.out.println(group.getFloat(columnType.getName(), valueIndex));
+                        }
+
                     }
                 }else{
                     //group类型
