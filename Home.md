@@ -18,6 +18,8 @@ LXDB是南京录信软件技术有限公司发起的项目，录信成立于2018
 
 * [基本功能及数据类型](./data_structure)
 * [安装部署](./install)
+* SQL
+  * [数据操作语言 DML](./DML)
 
 [parquet on lucene](./parquet_on_lucene)
 
