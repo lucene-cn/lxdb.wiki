@@ -1,6 +1,6 @@
-# 通过mysql jdbc连接lxdb
-## 1.在当前工程中引入mysql jdbc驱动包，当前版本支持5.1.4x的mysql驱动
-## 2.示例如下
+# 1.通过mysql jdbc连接lxdb
+## 1.1在当前工程中引入mysql jdbc驱动包，当前版本支持5.1.4x的mysql驱动
+## 2.2示例如下
 表结构：<br>
 +------------+-----------+----------+---------+<br>
 |&nbsp;col_name&nbsp;&nbsp;&nbsp;|&nbsp;data_type&nbsp;|&nbsp;col_type&nbsp;|&nbsp;comment&nbsp;|<br>
@@ -54,3 +54,5 @@ public class Test1 {
 |Paul	45 |<br>
 |Jee	23 |<br>
 ------------<br>
+# 2. 通过msyql client连接
+  示例：mysql -u root -p123456 -h ip地址 -P 5077 -D default
