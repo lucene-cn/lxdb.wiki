@@ -25,10 +25,7 @@ public class Test1 {
         Connection conn = null;
         Statement stmt = null;
 
-        System.out.println("hgs--begin");
-
         conn = DriverManager.getConnection(DB_URL,USER,PASS);
-
 
         Statement statement = conn.createStatement();
 
