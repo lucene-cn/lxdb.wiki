@@ -87,3 +87,27 @@ select * from test;
 </table>
 
 ### 3.导入csv数据
+数据格式：<br>
+<table>
+  <tr><td>"21","peter"</td></tr>
+  <tr><td>"22","fisher"</td></tr>
+  <tr><td>"23","lowery"</td></tr>
+  <tr><td>"24","kowhay"</td></tr>
+  <tr><td>"","linader"</td></tr>
+  <tr><td>"26","pipen"</td></tr>
+</table>
+导入语句： LOAD 'CSV' DATA  INPATH  '/home/test.csv' INTO TABLE test;<br>
+导入结果：<br>
+
+```sql
+select * from test;
+```
+<table>
+<tr><th>id</th><th>name</th><th>primarykey</th></tr>
+<tr><td>22</td><td>fisher  </td><td>NM4-1jMLTYKAmCAUzizaFw</td></tr>
+<tr><td>26</td><td>pipen </td><td>UiahORcEQhelAXzpo3lvJA</td></tr>
+<tr><td>23</td><td>lowery  </td><td>gW2hmas_RSO0e8fDATO5qw</td></tr>
+<tr><td>NULL</td><td>linader  </td><td>nfrANqn1Samg2EPxrZ9UNg</td></tr>
+<tr><td>21</td><td>peter</td><td>oGZsko3PRBOJQqWYIKt8fg</td></tr>
+<tr><td>24</td><td>kowhay </td><td>vLnEUDjbRY-cL3imop6NMg</td></tr>
+</table>
