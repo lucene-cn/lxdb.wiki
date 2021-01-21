@@ -1,5 +1,6 @@
 ## 导入语法
   <p>LOAD {'TEXT'|'TXT'|'JSON'|'CSV'} DATA [LOCAL] INPATH '文件路径' INTO TABLE 表名</p>
+
 ## 导入示例
 表结构：<br>
 <table>
