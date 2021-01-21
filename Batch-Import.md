@@ -32,8 +32,7 @@
 <tr><td>,marcus</td></tr>
 </table>
 
-导入语句：
- LOAD 'TXT' DATA LOCAL INPATH  '/home/test.txt' INTO TABLE test;
+导入语句：LOAD 'TXT' DATA LOCAL INPATH  '/home/test.txt' INTO TABLE test;<br>
 导入结果：
 ```sql
 select * from test;
@@ -62,5 +61,27 @@ select * from test;
 ### 2.导入json数据
 数据格式：<br>
 <table>
+<tr><td>{"id":11,"name":"jack"}</td></tr>
+<tr><td>{"id":12,"name":"mark"}</td></tr>
+<tr><td>{"id":13,"name":"book"}</td></tr>
+<tr><td>{"id"16:,"name":"rivers"}</td></tr>
+<tr><td>{"id":14,"name":"jamdees"}</td></tr>
+<tr><td>{"id":15,"name":"huris"}</td></tr>
+</table>
+导入语句：LOAD 'JSON' DATA  INPATH  '/home/test.json' INTO TABLE test;<br>
+导入结果：<br>
+
+```sql
+select * from test;
+```
 <table>
+<tr><th>id</th><th>name</th><th>primarykey</th></tr>
+<tr><td>11</td><td>jack  </td><td>-9K4b0grTaSlkD-zOa-scg</td></tr>
+<tr><td>14</td><td>james </td><td>NB2ta13eRMiGKZAaqDp-1A</td></tr>
+<tr><td>13</td><td>book  </td><td>YburV4MXQIKk-pzqs8JE3A</td></tr>
+<tr><td>12</td><td>mark  </td><td>jWfFdFnYRJ65Rd6zf4R36Q</td></tr>
+<tr><td>16</td><td>rivers</td><td>kQdisOKRRPawjwj0giFEwg</td></tr>
+<tr><td>15</td><td>huris </td><td>xIWwiUzSTFGeQPeA0ohIkg</td></tr>
+</table>
+
 ### 3.导入csv数据
