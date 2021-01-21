@@ -1,5 +1,5 @@
 ## 导入语法
-  LOAD {'TEXT'|'TXT'|'JSON'|'CSV'} DATA [LOCAL] INPATH '文件路径' INTO TABLE 表名
+  <p>LOAD {'TEXT'|'TXT'|'JSON'|'CSV'} DATA [LOCAL] INPATH '文件路径' INTO TABLE 表名</p>
 ## 导入示例
 表结构：<br>
 <table>
@@ -38,7 +38,6 @@
 ```sql
 select * from test;
 ```
-
 <table>
 	<tr>
 	<th>id</th><th>name</th><th>primarykey</th>
@@ -61,5 +60,7 @@ select * from test;
 </table>
 
 ### 2.导入json数据
-
+数据格式：<br>
+<table>
+<table>
 ### 3.导入csv数据
