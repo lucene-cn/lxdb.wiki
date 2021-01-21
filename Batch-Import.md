@@ -32,7 +32,7 @@
 <tr><td>,marcus</td></tr>
 </table>
 
-导入语句：LOAD 'TXT' DATA LOCAL INPATH  '/home/test.txt' INTO TABLE test;<br>
+导入语句：LOAD 'TXT' DATA INPATH  '/home/test.txt' INTO TABLE test;<br>
 导入结果：
 ```sql
 select * from test;
