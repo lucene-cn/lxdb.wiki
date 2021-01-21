@@ -61,13 +61,14 @@ select * from test;
 
 ### 2.导入json数据
 数据格式：<br>
+**说明：json数据的字段名必须大写**
 <table>
-<tr><td>{"id":11,"name":"jack"}</td></tr>
-<tr><td>{"id":12,"name":"mark"}</td></tr>
-<tr><td>{"id":13,"name":"book"}</td></tr>
-<tr><td>{"id"16:,"name":"rivers"}</td></tr>
-<tr><td>{"id":14,"name":"jamdees"}</td></tr>
-<tr><td>{"id":15,"name":"huris"}</td></tr>
+<tr><td>{"ID":11,"NAME":"jack"}</td></tr>
+<tr><td>{"ID":12,"NAME":"mark"}</td></tr>
+<tr><td>{"ID":13,"NAME":"book"}</td></tr>
+<tr><td>{"ID"16:,"NAME":"rivers"}</td></tr>
+<tr><td>{"ID":14,"NAME":"jamdees"}</td></tr>
+<tr><td>{"ID":15,"NAME":"huris"}</td></tr>
 </table>
 导入语句：LOAD 'JSON' DATA  INPATH  '/home/test.json' INTO TABLE test;<br>
 导入结果：<br>
