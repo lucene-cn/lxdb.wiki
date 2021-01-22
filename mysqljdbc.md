@@ -9,6 +9,7 @@
 <tr><td>primarykey</td> <td>string_is</td> <td>random</td> <td>NULL</td> </tr>
 </table>
 代码样例：<br>
+
 ````java
 import java.sql.*;
 
@@ -43,6 +44,7 @@ public class Test1 {
 ````
 
 运行结果：<br>
+````
 ------------<br>
 |id	age|<br>
 |Petter	24 |<br>
@@ -51,5 +53,6 @@ public class Test1 {
 |Paul	45 |<br>
 |Jee	23 |<br>
 ------------<br>
+````
 # 2. 通过msyql client连接
   示例：mysql -u root -p123456 -h ip地址 -P 5077 -D default
