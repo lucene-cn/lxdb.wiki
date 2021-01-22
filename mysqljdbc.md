@@ -45,14 +45,14 @@ public class Test1 {
 
 运行结果：<br>
 ````
-------------<br>
-|id	age|<br>
-|Petter	24 |<br>
-|Janny	25 |<br>
-|Jimmy	18 |<br>
-|Paul	45 |<br>
-|Jee	23 |<br>
-------------<br>
+------------
+|id	age|
+|Petter	24 |
+|Janny	25 |
+|Jimmy	18 |
+|Paul	45 |
+|Jee	23 |
+------------
 ````
 # 2. 通过msyql client连接
   示例：mysql -u root -p123456 -h ip地址 -P 5077 -D default
