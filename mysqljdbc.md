@@ -2,12 +2,12 @@
 ## 1.1在当前工程中引入mysql jdbc驱动包，当前版本支持5.1.4x的mysql驱动
 ## 2.2示例如下
 表结构：<br>
-+------------+-----------+----------+---------+<br>
-|&nbsp;col_name&nbsp;&nbsp;&nbsp;|&nbsp;data_type&nbsp;|&nbsp;col_type&nbsp;|&nbsp;comment&nbsp;|<br>
-+------------+-----------+----------+---------+<br>
-|&nbsp;id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;string_is&nbsp;|&nbsp;NULL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;NULL&nbsp;&nbsp;&nbsp;&nbsp;|<br>
-|&nbsp;age&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;int_is&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;NULL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;NULL&nbsp;&nbsp;&nbsp;&nbsp;|<br>
-|&nbsp;primarykey&nbsp;|&nbsp;string_is&nbsp;|&nbsp;random&nbsp;&nbsp;&nbsp;|&nbsp;NULL&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+<table>
+<tr><th>col_name</th> <th>data_type</th> <th>col_type</th> <th>comment</th> </tr>
+<tr><td>id</td> <td>string_is</td> <td>NULL</td> <td>NULL</td> </tr>
+<tr><td>age</td> <td>int_is</td> <td>NULL</td> <td>NULL</td> </tr>
+<tr><td>primarykey</td> <td>string_is</td> <td>random</td> <td>NULL</td> </tr>
+</table>
 代码样例：<br>
 ````java
 import java.sql.*;
