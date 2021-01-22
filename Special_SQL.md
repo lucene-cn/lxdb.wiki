@@ -101,4 +101,18 @@ Time To Live 缩写 TTL，设置了一个基于时间戳的临界值，我们使
   MERGE REGION c42c87bfded13c53a8aedab80b38e70f bcd22f8a27f4be07bfd17773b1323652;
   ```
 
+## 禁用region分裂功能
+如果建表的时候开启region分裂，后续想禁止region分裂，可以使用此命令。
+- 语法
 
+  ```sqlg
+  ALTER TABLE <database.><tableName> REGION SPLIT DISABLED;
+  ```
+
+## 开启region分裂功能
+如果建表的时候禁止region分裂，后续想开启region分裂，可以使用此命令。
+- 语法
+
+  ```sqlg
+  ALTER TABLE <database.><tableName> REGION SPLIT ENABLED;
+  ```
