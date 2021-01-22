@@ -92,3 +92,13 @@ Time To Live 缩写 TTL，设置了一个基于时间戳的临界值，我们使
   MERGE TABLE <database.><tableName> REGION 10g/256m;
   ```
 
+## 指定两个region进行合并
+有的时候需要合并一些过小的region或者不是热点的region，方便对集群维护，建议使用此方式。 默认情况下，合并两个region只能合并相邻的，强制合并两个不相邻的，
+会有一定安全隐患，如果一定要使用，merge region 命令可以加个true的参数。
+- 语法
+
+  ```sqlg
+  MERGE REGION c42c87bfded13c53a8aedab80b38e70f bcd22f8a27f4be07bfd17773b1323652;
+  ```
+
+
