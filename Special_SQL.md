@@ -68,3 +68,27 @@ Time To Live 缩写 TTL，设置了一个基于时间戳的临界值，我们使
   ```sql
   FLUSH TABLE <database.><tableName>;
   ```
+
+## 查看表的region的指标信息
+在对region分裂、合并操作时，需要监控region的大小进行合并和分裂。此命令可以查看表的region的metrics信息
+
+- 语法
+
+  ```sql
+  GET TABLE <database.><tableName> REGION METRICS;
+  ```
+## 指定region大小进行分裂
+此语法针对的是region下最大store下最大hfile文件最中心的block的首个rowkey进行分裂，如果数据量小，最大的hfile文件block个数还没有大于1，是不能分裂的。
+- 语法
+
+  ```sqlg
+  SPLITS TABLE <database.><tableName> REGION 10g/256m;
+  ```
+## 指定region大小进行合并
+有的时候需要合并一些过小的region或者不是热点的region，方便对集群维护，可以指定region大小进行合并(建议，手动指定region进行合并)
+- 语法
+
+  ```sqlg
+  MERGE TABLE <database.><tableName> REGION 10g/256m;
+  ```
+
