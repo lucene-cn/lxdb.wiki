@@ -32,6 +32,33 @@
   +----------------------------+----------------------------------------------+--+
   ```
 
+- 预分区<br/>
+UniformSplit分区策略<br/>
+  
+```sql
+ CREATE TABLE test(id int_is,name string_is)TBLPROPERTIES(
+"regionSplitter"="UniformSplit",
+"numRegions"="5"
+);
+  ```
+   HexStringSplit分区策略<br/>
+  
+```sql
+ CREATE TABLE test(id int_is,name string_is)TBLPROPERTIES(
+"regionSplitter"="HexStringSplit",
+"numRegions"="5"
+);
+  ```
+   自定义分区策略<br/>
+  
+```sql
+ CREATE TABLE test(id int_is,name string_is)TBLPROPERTIES(
+"regionSplitter"="custom",
+"splits"="1,2,3,4,5,6,7,8,9,10"
+);
+  ```
+
+
 ### USE
 
 - 语法
