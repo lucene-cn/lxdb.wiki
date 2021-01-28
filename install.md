@@ -23,8 +23,7 @@ HydrogenSQL 作为一款分布式 NewSQL 数据库，支持绝大多数的主流
 
 1. `hbase-env.sh` - HBase 环境变量，包含额外的 Java 选项等
 2. `hbase-site.xml` - HBase 主要的配置文件，此文件指定覆盖 HBase 默认配置项
-3. `regionservers` - 集群中运行 RegionServer 的节点列表，默认情况下为 localhost
-4. `log4j.properties` - 通过 log4j 记录 HBase 日志的配置文件
+3. `log4j.properties` - 通过 log4j 记录 HBase 日志的配置文件
 
 ### Spark Files
 
@@ -45,19 +44,30 @@ HydrogenSQL 需要依赖 Hadoop on YARN 的环境，此处假定用户已经有�
 
 ### Config
 
-#### hbase-env.sh
+#### hydrogen-env.sh
 
 ```shell
-# JDK 路径
+#HOME_DIR
+HOME_DIR=$(cd $(dirname $0);cd ../;pwd)
+#jdk安装路径
 export JAVA_HOME=/opt/jdk/jdk1.8.0_251
-# HydrogenSQL 路径
-export HYDROGEN_HOME=/opt/HydrogenSQL-0.0.1
-# HBase 的进程号文件存放路径
-export HBASE_PID_DIR="$HYDROGEN_HOME"/pids
-# 是否由 HBase 来管理 Zookeeper 服务（单机测试体验情况下使用），默认注释情况下为 false 即不由 HBase 管理，可选项
-export HBASE_MANAGES_ZK=true
-# Hadoop 配置文件路径
-export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
+#hadoop安装路径
+export HADOOP_HOME=/opt/hadoop-2.8.5
+export HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop
+export YARN_CONF_DIR=${HADOOP_HOME}/etc/hadoop
+#spark额外java配置项
+export SPARK_DRIVER_JAVA_EXTRA_OPTS="-Ddriver.log.dir=${HOME_DIR}/logs -Dlog4j.configuration=log4j-driver.properties"
+export SPARK_EXECUTOR_JAVA_EXTRA_OPTS="-Dlog4j.configuration=log4j-executor.properties"
+# Spark 进程号文件存储路径
+export SPARK_PID_DIR=${HOME_DIR}/pids
+# Spark Driver 内存
+export SPARK_DRIVER_MEMORY=8G
+# Spark Executor 内存
+export SPARK_EXECUTOR_MEMORY=8G
+# Spark Executor 总数量
+export SPARK_EXECUTOR_COUNT=3
+# 每个 Spark Executor 的核数
+export SPARK_EXECUTOR_CORES=10
 ```
 
 #### hbase-site.xml
@@ -102,21 +112,6 @@ export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
 </configuration>
 ```
 
-#### regionservers
-
-```shell
-# 节点列表，每行一个节点
-node2
-```
-
-#### spark-env.sh
-
-```shell
-# Hadoop 配置文件路径
-export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
-# YARN 配置文件路径
-export YARN_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
-```
 
 #### spark-defaults.conf
 
@@ -128,34 +123,11 @@ spark.sql.constraintPropagation.enabled  false
 # 序列化的缓冲内存大小
 spark.kryoserializer.buffer             1024k
 
-# 取消权限认证，当前权限认证未做
-hive.server2.authentication             NOSASL
 
 # 二级索引刷新的线程池中设定的最大线程数
 hydrogen.schedule.refresh.poolSize      1
 # 二级索引可查的时间间隔
 hydrogen.schedule.refresh.scheduleDelay 5
-```
-
-#### hydrogen-env.sh
-
-```shell
-# Spark 进程号文件存储路径
-export SPARK_PID_DIR=${SPARK_HOME}/pids
-# JDK 路径
-export JAVA_HOME=/opt/jdk/jdk1.8.0_251
-# Hadoop 配置文件路径
-export HADOOP_CONF_DIR=/opt/hadoop-2.8.5/etc/hadoop
-
-# Spark Driver 内存
-export SPARK_DRIVER_MEMORY=8G
-# Spark Executor 内存
-export SPARK_EXECUTOR_MEMORY=8G
-
-# Spark Executor 总数量
-export SPARK_EXECUTOR_COUNT=3
-# 每个 Spark Executor 的核数
-export SPARK_EXECUTOR_CORES=2
 ```
 
 ### Start/Stop
@@ -180,8 +152,6 @@ export SPARK_EXECUTOR_CORES=2
     - DataNode
 
 2. HydrogenSQL
-
-    - HydrogenMaster
 
     - HydrogenThriftServer
 
