@@ -125,9 +125,19 @@ spark.kryoserializer.buffer             1024k
 
 
 # 二级索引刷新的线程池中设定的最大线程数
-hydrogen.schedule.refresh.poolSize      1
+spark.hydrogen.schedule.refresh.poolSize      1
 # 二级索引可查的时间间隔
-hydrogen.schedule.refresh.scheduleDelay 5
+spark.hydrogen.schedule.refresh.scheduleDelay 5
+#kafka消费配置，如果需要，请打开配置
+# Kafka 服务器 IP 及端口号
+# spark.hydrogen.kafka.bootstrap.servers   node3:9092
+# Kafka 队列中批次数据落盘的阈值数，可与轮询时间结合使用，需要注意 hbase-site.xml 中的 hbase.region.store.parallel.put.limit 该值与之保持一致，默认为 10 条/批
+# spark.hydrogen.kafka.bufferThreshold     500
+# 接收 Kafka 消息队列配置的 topic
+# spark.hydrogen.kafka.topics              test
+# Kafka 队列中消息落盘轮询时间，单位 ms，默认为 10000 ms 即 10s
+# spark.hydrogen.kafka.scheduleDelay       30000
+
 ```
 
 ### Start/Stop
