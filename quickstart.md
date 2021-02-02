@@ -102,11 +102,6 @@ SELECT count(*) FROM stu;
 SELECT count(*) FROM stu WHERE name LIKE "%y";
 ```
 
-### 2.带条件统计
-```sql
-SELECT count(*) FROM stu WHERE name LIKE "%y";
-```
-
 
 
 
