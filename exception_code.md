@@ -45,7 +45,7 @@
 | 12028 | INSERT_ATLEAST_ONE_COMMON_KEY | 插入时至少指定一列非主键列 |
 | 12029 | COLUMN_NOT_BELONG_TABLE | 字段不属于表 |
 | 12031 | COLUMN_COUNT_DOST_NOT_MATCH_VALUE_COUNT | 列的个数和值的个数不匹配 |
-
+| 12032 | PRIMARY_KEY_ONLY_TABLE| 表不能只包含主键 |
 ## Lucene Index Error
 
 Lucene 索引相关错误及描述信息
