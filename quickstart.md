@@ -2,7 +2,7 @@
 
 ## 建表
   ```sql
- CREATE TABLE IF NOT stu(
+ CREATE TABLE IF NOT EXISTS stu(
 id int_is
 ,name string_is
 ,score double_is
