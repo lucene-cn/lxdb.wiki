@@ -25,7 +25,7 @@
   INSERT INTO lsql_test (id, name, score, consume, weight) VALUES (-1, "Adam", 30.4, 1080.23, 52);
   INSERT INTO lsql_test (id, name, score, consume, weight) VALUES (-2, "Alexander", 94.5, 900.10, 70);
   INSERT INTO lsql_test (id, name, score, consume, weight) VALUES (-3, "Bob", 84.93, 2000.29,68);
-  INSERT INTO lsql_test (id, name, score, consume, weight)   VALUES (5, "Bill", 94.53, 1000.83, 89);
+  INSERT INTO lsql_test (id, name, score, consume, weight) VALUES (5, "Bill", 94.53, 1000.83, 89);
   INSERT INTO lsql_test (id, name, score, consume, weight) VALUES (6, "wangwu", 99.5, 7000.23, 67);
   ```
   
