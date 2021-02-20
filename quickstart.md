@@ -6,8 +6,8 @@
 id int_is
 ,name string_is
 ,score double_is
-,consume y_float_is
-, weight y_long_is)TBLPROPERTIES(
+,consume float_is
+, weight long_is)TBLPROPERTIES(
 "regionSplitter"="custom",
 "splits"="1,2,3,4,5,6,7,8,9,a,b,c,d,e,f"
 );
