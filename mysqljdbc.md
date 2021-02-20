@@ -83,5 +83,5 @@ public class Test2 {
     }
 }
 ````
-# 2. 通过msyql client连接
+# 2. 通过mysql client连接
   示例：mysql -u root -p123456 -h ip地址 -P 5077 -D default
