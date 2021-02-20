@@ -26,7 +26,6 @@ public class Test1 {
     public static void main(String[] args) throws Exception {
         Class.forName(JDBC_DRIVER);
         Connection conn = null;
-        Statement stmt = null;
 
         conn = DriverManager.getConnection(DB_URL,USER,PASS);
 
@@ -70,10 +69,8 @@ public class Test2 {
     public static void main(String[] args) throws Exception {
         Class.forName(JDBC_DRIVER);
         Connection conn = null;
-        Statement stmt = null;
         
         conn = DriverManager.getConnection(DB_URL,USER,PASS);
-
 
         Statement statement = conn.createStatement();
 
