@@ -9,7 +9,9 @@
 <tr><td>primarykey</td> <td>string_is</td> <td>random</td> <td>NULL</td> </tr>
 </table>
 代码样例：<br>
-//1.查询
+
+### 1.查询
+
 ````java
 import java.sql.*;
 
@@ -54,7 +56,8 @@ public class Test1 {
 |Jee	23 |
 ------------
 ````
-//2.插入数据
+### 2.插入数据
+
 ````java
 public class Test2 {
 
