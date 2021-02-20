@@ -64,18 +64,22 @@ public class Test2 {
     static final String PASS = "123456";
     static final String JDBC_DRIVER = "com.mysql.jdbc.Driver";
     //&characterEncoding=utf-8
-    static final String DB_URL = "jdbc:mysql://ip:5077?useSSL=false&characterEncoding=utf-8";
+    static final String DB_URL = "jdbc:mysql://192.168.2.83:5077?useSSL=false&characterEncoding=utf-8";
     static String sql = "select database()";
     public static void main(String[] args) throws Exception {
         Class.forName(JDBC_DRIVER);
         Connection conn = null;
-        
+
         conn = DriverManager.getConnection(DB_URL,USER,PASS);
 
-        Statement statement = conn.createStatement();
 
-        int affectRows = statement.executeUpdate("insert into test(id,name) values(10000,'test')");
-        
+        Statement statement = conn.createStatement();
+        //批量插入可以通过insert into tablename(col1,col2...) values(col1,col2...)插入一条
+        //或者通过insert into tablename(col1,col2...) values(col1,col2...),(col1,col2...),(col1,col2...)插入多条
+        for(int i =0;i<1000;i++){
+            int affectRows = statement.executeUpdate("insert into test(id,name) values("+i+",'test')"+","+"("+i+",'test')"+","+"("+i+",'test')");
+        }
+
         conn.close();
     }
 }
