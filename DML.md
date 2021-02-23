@@ -9,13 +9,15 @@
   ```
   
   ① 单条插入，其中String类型的数据值需要加单引号或者双引号如：'<col_val1>' OR "<col_val1>"。  
-  ② 说明：无论是何种数据类型，均支持插入 null 值；主键类型为random时也可以在insert语句中指定主键值。
+  ② 说明：无论是何种数据类型，均支持插入 null 值；主键类型为random时也可以在insert语句中指定主键值。<br>
   ③ 对于‘insert’语句，最好指定数据类型，以免导致数据转换出错。可以根据后缀来指定数据类型，如下:
-     * double添加‘D’后缀，如388.7D、388D
-     * smallint添加‘S’后缀，如28S
-     * tinyint添加‘Y’后缀，如8Y
-     * bigint添加‘L’后缀，如9875337333L
+     * double添加‘D’后缀，如:388.7D、388D
+     * smallint添加‘S’后缀，如:28S
+     * tinyint添加‘Y’后缀，如:8Y
+     * bigint添加‘L’后缀，如:9875337333L
      * integer无需添加后缀
+     * bigdecimal添加‘BD’后缀，如:769347503BD
+
 - 样例
 
   ```sql
