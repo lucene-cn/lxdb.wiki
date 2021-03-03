@@ -108,7 +108,7 @@ UniformSplit分区策略<br/>
   ```sql
   CREATE TABLE [IF NOT EXISTS] [db_name.]<table_name> ①
       [(col_name1 col_type1 [PRIMARY KEY] ④ [COMMENT '<col_comment1>'], ...)] ②
-      [CONSTRAINT col_name PRIMARY KEY (col_name,col_name))] ④
+      [CONSTRAINT col_name PRIMARY KEY (col_name,col_name))] ④ USING hydrogen 
       [COMMENT '<table_comment>'] ②
       [TBLPROPERTIES ('<key1>'='<val1>', '<key2>'='<val2>', ...)]; ③
   ```
