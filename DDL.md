@@ -125,7 +125,7 @@ UniformSplit分区策略<br/>
   CREATE TABLE IF NOT EXISTS default.student(
       id int_is
       ,name string_is
-      ,score double_is)
+      ,score double_is) USING hydrogen
       COMMENT 'CREATE IN 2020/03/06 BY RovisuK';
   ```
 
@@ -152,20 +152,20 @@ UniformSplit分区策略<br/>
   CREATE TABLE IF NOT EXISTS hydrogen_simple(
   id int_is
   ,name string_is
-  ,score double_is);
+  ,score double_is) USING hydrogen;
   
   -- unique
   CREATE TABLE IF NOT EXISTS hydrogen_primary(
   id int_is primary key
   ,name string_is
-  ,score double_is);
+  ,score double_is) USING hydrogen;
   
   -- union
   CREATE TABLE IF NOT EXISTS hydrogen_constraint(
   id int_is
   ,name string_is
   ,score double_is
-  ,constraint uuid primary key (id,name));
+  ,constraint uuid primary key (id,name)) USING hydrogen;
   ```
 
 ### STATUS
