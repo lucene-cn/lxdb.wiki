@@ -3,11 +3,11 @@
 ## 建表
   ```sql
  CREATE TABLE IF NOT EXISTS stu(
-id int_is
-,name string_is
-,score double_is
-,consume float_is
-, weight long_is)
+id int_ids
+,name string_ids
+,score double_ids
+,consume float_ids
+, weight long_ids)
 USING hydrogen
 TBLPROPERTIES(
 "regionSplitter"="custom",
