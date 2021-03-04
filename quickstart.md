@@ -104,6 +104,17 @@ SELECT count(*) FROM stu;
 SELECT count(*) FROM stu WHERE name LIKE "%y";
 ```
 
+### 3.分组统计
+```sql
+SELECT name,count(*) FROM stu group by name;
+```
+
+### 4.分组统计求最大值,最小值,平均值,总数
+```sql
+SELECT name,max(score),min(score),avg(score),sum(score) FROM stu group by name;
+```
+
+
 
 
 
