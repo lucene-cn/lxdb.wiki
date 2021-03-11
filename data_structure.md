@@ -34,7 +34,7 @@
 |date_i|date_d|date_s|date_id|date_is|date_ids|date_im|date_sm|date_ism|date|
 |-|-|-|-|-|-|-|-|geopoint_ism|无|
 |text_i|-|text_s|-|text_is|-|-|-|-|text|
-|textik_i|-|textik_s|-|texikt_is|-|-|-|-|textik|
+|textik_i|-|textik_s|-|texik_is|-|-|-|-|textik|
 
 ## 运算符
 
