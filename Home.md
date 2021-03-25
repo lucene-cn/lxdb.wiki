@@ -28,7 +28,7 @@ LXDB是南京录信软件技术有限公司发起的项目，录信成立于2018
 * [geopoint数据类型的使用](./geopoint)
 * [通过mysql jdbc连接](./mysqljdbc)
 * [监控与运维操作](./monitor)
-* [主从功能](./pkst)
+* [主从功能](./primary-standby)
 * [异常编码](./exception_code)
 
 [parquet on lucene](./parquet_on_lucene)
